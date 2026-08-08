@@ -1,0 +1,29 @@
+# Windows 系统临时文件
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.suo
+*.user
+
+# PowerShell 会话/日志
+*.pssession
+*.log
+
+# 构建/分发产物
+dist/
+build/
+*.exe
+*.msi
+
+# 本地密钥/凭据 (本项目无, 防御性保留)
+*.secret.*
+wp.secret.ps1
+
+# OS 临时
+~$*
+.tmp
