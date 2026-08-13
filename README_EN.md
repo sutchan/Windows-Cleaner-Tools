@@ -1,186 +1,188 @@
 # Windows Cleaner Tools
 
-<div align="center">
+[![License](https://img.shields.io/badge/license-GPL%20v3-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20XP%2F7%2F8%2F10%2F11-0078D6.svg)](https://www.microsoft.com/windows)
+[![Version](https://img.shields.io/badge/version-2.2.1-green.svg)](CHANGELOG.md)
 
-[![GitHub License](https://img.shields.io/github/license/username/windows-cleaner-tools?style=flat-square)](LICENSE)
-[![Windows Version](https://img.shields.io/badge/Windows-XP%20%7C%20Vista%20%7C%207%20%7C%208%20%7C%2010%20%7C%2011-blue?style=flat-square&logo=windows)](https://www.microsoft.com/windows)
-[![Release Version](https://img.shields.io/github/v/release/username/windows-cleaner-tools?style=flat-square)](https://github.com/username/windows-cleaner-tools/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/username/windows-cleaner-tools?style=flat-square)](https://github.com/username/windows-cleaner-tools/commits)
-
-</div>
-
-> **中文版**: [中文 README](README.md)
-
-A comprehensive Windows system cleaning tool designed to clean temporary files, caches, and system junk data. Supports all major Windows versions from XP to 11.
-
-## ✨ Features
-
-### 🧹 Core Cleaning Functions
-
-- **Temporary File Cleaning**: Cleans user and system temporary folders
-- **System Cache Cleaning**: Removes Windows Update cache, prefetch files, and various logs
-- **Browser Cache Cleaning**: Supports Internet Explorer, Chrome, Edge, and Firefox
-- **Recycle Bin Emptying**: Empties the recycle bin across all drives
-- **Recent Files Cleaning**: Clears recent files, thumbnail cache, and icon cache
-- **Third-Party Software Cleaning**: Cleans caches and logs from popular applications
-
-### 🖥️ GUI Frontend
-
-- **Zero-dependency**: PowerShell + WinForms, no extra runtime needed
-- **Item selection**: Standard items + advanced items (unchecked by default, danger marked red)
-- **Live feedback**: Progress bar + real-time log, runs in background without freezing
-- **Privilege check**: Auto-detects administrator, one-click "Restart as Admin"
-- **Confirmation**: Lists pending items before cleaning, warns about danger items
-
-### 🛡️ Safety Features
-
-- **Administrator Privilege Check**: Requires running as administrator (CLI)
-- **Error Suppression**: Prevents error messages from interrupting the cleaning process
-- **Conditional Execution**: Only processes existing folders to avoid unnecessary operations
-- **Non-Destructive Operations**: Only removes safe, rebuildable data
-- **Windows Version Detection**: Automatically detects and adapts to the current system version
-
-## 📋 System Requirements
-
-- **Operating System**: Windows XP or later (32/64-bit)
-- **CLI version**: Windows Command Prompt (cmd.exe), requires Administrator privileges
-- **GUI version**: PowerShell 5.1+ (built-in), some advanced items require Administrator
-- **Dependencies**: Zero-dependency, no extra runtime needed
-
-## 🚀 Quick Start
-
-### Before You Begin
-
-1. **Backup Important Data**: It's recommended to backup important files before running
-2. **Close Applications**: For best results, close all running applications
-3. **Get the Latest Version**: Download the latest version from the Releases page
-
-### Running the Script
-
-1. Right-click [`Windows_Cleaner_Enhanced.bat`](Windows_Cleaner_Enhanced.bat)
-2. Select **"Run as administrator"**
-3. After reading the safety warning, type `Y` to confirm cleaning
-4. Wait for the cleaning process to complete
-5. (Optional) Restart your computer to ensure all changes take effect
-
-## 📁 Project Structure
-
-```
-windows-cleaner-tools/
-├── README.md                      # Chinese documentation (default)
-├── README_EN.md                   # English documentation
-├── LICENSE                        # GNU General Public License v3.0
-├── OPENSPEC.md                    # OpenSpec detailed specification document
-├── legacy/Windows_Cleaner.bat    # Original version (v1.0.0, archived, not recommended)
-├── Windows_Cleaner_Enhanced.bat   # Enhanced version (v2.1.0) - CLI, recommended
-├── Windows_Cleaner_GUI.ps1        # GUI version (PowerShell + WinForms, zero-dependency)
-└── 启动清理工具.bat               # GUI launcher (hides PowerShell window)
-```
-
-## 🧐 Detailed Cleaning Content
-
-The script is divided into 6 main cleaning sections:
-
-| No. | Cleaning Section | Description |
-|-----|------------------|-------------|
-| 1 | **Temporary Files** | User and system temp folders, prefetch folder |
-| 2 | **System Cache** | Windows Update cache, install folders, CBS logs |
-| 3 | **Browser Cache** | Cache data from IE, Chrome, Edge, Firefox |
-| 4 | **Windows System** | Installer cache, performance logs, system trace files |
-| 5 | **Recycle Bin** | Empty recycle bin on all drives |
-| 6 | **Recent Files** | Thumbnail cache, icon cache, recent files list |
-
-Plus optional third-party software cleaning:
-
-- Thunder download cache
-- Sogou Input Method logs and DMP files
-- Tencent QQ cache
-
-## 📜 Changelog
-
-Full changelog is available in [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog format).
-
-Current version: **v2.1.0** (2026-08-07) — added zero-dependency GUI and launcher.
-
-## 📊 Technical Details
-
-| Attribute | Value |
-|-----------|-------|
-| **Language** | Windows Batch Script (CLI) / PowerShell 5.1+ WinForms (GUI) |
-| **Encoding** | UTF-8 with BOM |
-| **Line Endings** | CRLF (Windows) |
-| **Required Permissions** | Administrator (CLI required; GUI partial) |
-| **Command-line Tool** | cmd.exe / powershell.exe |
-
-## ⚠️ Safety Notes
-
-> **Important**: Please read the following safety information carefully
-
-- ✅ The Enhanced and GUI versions only remove safe, rebuildable data (temp/cache/logs)
-- ✅ System critical files are not touched (destructive items like IME/Cursors/Help/rescache removed from GUI)
-- ✅ No registry modifications, no system settings changes
-- ⚠️ The GUI has optional "Advanced" items, unchecked by default and marked red, requiring confirmation
-- ⚠️ The `legacy/` folder is the original dangerous script; it is disabled and commented out for reference only — do NOT run it
-- ⚠️ Always backup important data before running
-- ⚠️ Make sure to run as administrator
-- ⚠️ Recommended to create a system restore point before running
-
-## 🤝 Contributing
-
-We welcome all forms of contribution! If you want to participate:
-
-1. Fork this repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Create a Pull Request
-
-Before submitting a PR, please ensure:
-
-- ✅ Tested on multiple Windows versions
-- ✅ Maintain backward compatibility
-- ✅ Keep safety as the top priority
-- ✅ Follow existing code style
-
-## 👤 Author
-
-**Sut**
-
-- 📧 Email: xepinchan@qq.com
-- 🌐 GitHub: [@username](https://github.com/username)
-
-## 📄 License
-
-This project is licensed under the **GNU General Public License v3.0** - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-Thanks to everyone who has contributed to this project!
-
-## 🖥️ GUI Version
-
-`Windows_Cleaner_GUI.ps1` is a zero-dependency graphical interface built with PowerShell + WinForms. It supports per-item checkboxes, live progress and log, and administrator self-check.
-
-**How to run** (recommended: double-click the launcher to avoid a PowerShell console window):
-
-1. Double-click `启动清理工具.bat` — launches the GUI with a hidden window
-2. Or run directly in PowerShell: `.\Windows_Cleaner_GUI.ps1`
-
-> Note: Double-clicking the `.ps1` file directly opens it via `powershell.exe` and shows a blue console window. Using `启动清理工具.bat` avoids this. The in-GUI "Restart as Admin" also re-runs with a hidden window.
-
-| Property | Value |
-|----------|-------|
-| **Language** | PowerShell 5.1+ / .NET WinForms |
-| **Dependencies** | Built-in, zero-dependency |
-| **Encoding** | UTF-8 with BOM |
-| **Permissions** | Some items require administrator |
+> A collection of Windows temp-file and cache cleaners, shipped in both a command-line batch script and a graphical UI, balancing convenience with safety.
 
 ---
 
-<div align="center">
+## Table of Contents
 
-**If this project has been helpful to you, please give it a ⭐ Star!**
+- [Overview](#overview)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Quick Start](#quick-start)
+  - [Option 1: Graphical UI (Recommended)](#option-1-graphical-ui-recommended)
+  - [Option 2: Command-line Batch](#option-2-command-line-batch)
+- [What Gets Cleaned](#what-gets-cleaned)
+  - [Standard Cleanup (Safe)](#standard-cleanup-safe)
+  - [Advanced Cleanup (Use with Care)](#advanced-cleanup-use-with-care)
+  - [Third-party Software Caches](#third-party-software-caches)
+- [GUI Cleanup Item Reference](#gui-cleanup-item-reference)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
+- [Safety & Disclaimer](#safety--disclaimer)
+- [License](#license)
+- [Contributing](#contributing)
 
-Made with ❤️ by Sut
+---
 
-</div>
+## Overview
+
+This project cleans Windows temporary files, browser caches, redundant system directories, the Recycle Bin, and thumbnail caches.
+
+- `Windows_Cleaner_Enhanced.bat`: Enhanced command-line script with admin self-check, Windows version detection, 6 cleanup phases, and optional third-party cache cleanup.
+- `Windows_Cleaner_GUI.ps1` + `启动清理工具.bat`: A zero-dependency GUI built on PowerShell WinForms, with item selection, mid-run stop, and a clear split between "Standard" and "Advanced" cleanup.
+- `legacy/Windows_Cleaner.bat.disabled`: The v1.0.0 legacy script. Because it performed dangerous operations (deleting system IME/cursor/help files, disabling services, etc.), its execution is disabled and it is kept for reference only.
+
+## Features
+
+- **Two forms**: command-line batch and graphical UI, choose as needed.
+- **Admin self-check**: clear warning when not elevated; GUI supports one-click restart-as-admin.
+- **6 cleanup phases**: temp files, system caches, browser caches, system junk, Recycle Bin, recent files & thumbnails.
+- **Third-party caches**: optionally clean caches/logs of Thunder, QQ, Sogou Input, and more.
+- **Safety guardrails**: v2.x removed every dangerous item from v1.0.0 (e.g. `rescache`, `Setup`, whole-drive `$Recycle.Bin` deletion).
+- **Zero dependencies**: the GUI uses the built-in PowerShell 5.1 and .NET WinForms—no extra runtime required.
+
+## Project Structure
+
+```
+Windows-Cleaner-Tools/
+├── 启动清理工具.bat              # Launcher that starts the GUI with a hidden console
+├── Windows_Cleaner_GUI.ps1       # GUI main program (PowerShell + WinForms)
+├── Windows_Cleaner_Enhanced.bat  # Enhanced command-line cleaner (v2.2.0)
+├── legacy/
+│   └── Windows_Cleaner.bat.disabled # v1.0.0 legacy script (disabled, reference only)
+├── LICENSE                       # GPL v3 license
+├── README.md                     # Chinese documentation
+├── README_EN.md                  # This document
+├── CHANGELOG.md                  # Version history
+└── OPENSPEC.md                   # Project spec (OpenSpec)
+```
+
+## Quick Start
+
+### Option 1: Graphical UI (Recommended)
+
+1. Double-click `启动清理工具.bat` to launch the GUI with a hidden console window.
+2. Check the items you want to clean (Standard items are checked by default; Advanced items are not).
+3. If you need to clean system-level files, click "以管理员重启" (Restart as Admin) to re-run elevated.
+4. Click "开始清理" (Start Cleanup), review the items in the confirmation dialog, then confirm.
+5. Click "停止" (Stop) at any time to abort. The log area shows live progress.
+
+> You can also run it directly in PowerShell:
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File .\Windows_Cleaner_GUI.ps1
+> ```
+
+### Option 2: Command-line Batch
+
+1. **Right-click** `Windows_Cleaner_Enhanced.bat` and choose "Run as administrator".
+2. The script checks admin rights, detects the Windows version, and shows a safety warning.
+3. Type `Y` to confirm, then cleaning begins and a completion summary is shown.
+
+```bat
+:: Run directly as administrator
+Windows_Cleaner_Enhanced.bat
+```
+
+## What Gets Cleaned
+
+### Standard Cleanup (Safe)
+
+These are rebuildable system/app caches; deleting them is low risk:
+
+- User and system temp directories (`%TEMP%`, `%WINDIR%\Temp`)
+- Prefetch cache
+- Windows Update download cache (`SoftwareDistribution\Download`)
+- Browser caches (Edge / Chrome / Firefox)
+- Recent documents, thumbnail cache, and icon cache
+- Recycle Bin (drives C:–L:)
+
+### Advanced Cleanup (Use with Care)
+
+Advanced GUI items originate from v1.0.0 logic and **may delete non-rebuildable data**; unchecked by default and require explicit confirmation:
+
+- Browser cache/config (`INetCache`)
+- Font cache (`FontCache`)
+- Common software caches (Edge/Chrome/Teams, Firefox/Mozilla wildcard caches)
+
+> Advanced items are usually recoverable (browsers rebuild caches) but may lose unsaved sessions or login state—use with care.
+
+### Third-party Software Caches
+
+The command-line script optionally cleans the following software caches at the final stage (after confirmation):
+
+- Thunder / Thunder X (`Thunder Network`, `thunderx`)
+- Sogou Input logs and dumps (`SogouInput`)
+- QQ (`Tencent`)
+
+These remove software caches and logs, which may affect some local state but not user data files.
+
+## GUI Cleanup Item Reference
+
+| Category | Item | Target Path | Risk |
+|----------|------|-------------|------|
+| Standard | Temp files | `%TEMP%` | Low |
+| Standard | Windows temp dir | `%SystemRoot%\Temp` | Low |
+| Standard | Prefetch | `%SystemRoot%\Prefetch` | Low |
+| Standard | Recent documents | `%APPDATA%\Microsoft\Windows\Recent` | Low |
+| Standard | Thumbnail cache | `%LOCALAPPDATA%\Microsoft\Windows\Explorer` | Low |
+| Standard | Edge browser cache | `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Cache` | Low |
+| Standard | Chrome browser cache | `%LOCALAPPDATA%\Google\Chrome\User Data\Default\Cache` | Low |
+| Standard | Firefox cache | `%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2` | Low |
+| Standard | Firefox cache (cache) | `%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache` | Low |
+| Standard | Recycle Bin | `$Recycle.Bin` on each drive | Low |
+| Advanced | Browser cache/config | `%LOCALAPPDATA%\Microsoft\Windows\INetCache` | High |
+| Advanced | Font cache | `%SystemRoot%\ServiceProfiles\LocalService\AppData\Local\FontCache` | High |
+| Advanced | Common software cache | `%LOCALAPPDATA%\Microsoft\Edge\User Data\*\Cache` etc. | High |
+| Advanced | Firefox/Mozilla cache | `%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2` | High |
+
+## FAQ
+
+**Q1: The system became slower after cleanup?**
+A: After the first restart, Windows rebuilds Prefetch and thumbnail caches; a brief slowdown is normal and recovers with use.
+
+**Q2: Is an internet connection required?**
+A: No. All cleaning happens locally with no network requests.
+
+**Q3: What is the difference between GUI and command-line?**
+A: The GUI offers finer selection and mid-run stop, and excludes v1.0.0's dangerous items by default. The command-line script covers more system directories and third-party caches but is less interactive.
+
+**Q4: Will my personal documents or photos be deleted?**
+A: No. The tool only cleans system/application temp and cache directories. Recycle Bin cleanup traverses and deletes only Recycle Bin contents.
+
+**Q5: Can it run automatically on a schedule?**
+A: Yes. You can add `Windows_Cleaner_Enhanced.bat` to Task Scheduler, preferably running as an admin account. Note the script has an interactive confirmation; silent automation would require parameter/script changes (not provided in the current version).
+
+## Troubleshooting
+
+| Symptom | Likely Cause | Solution |
+|---------|--------------|----------|
+| "Admin rights required" prompt | Not running elevated | Right-click "Run as administrator", or use GUI "Restart as Admin" |
+| GUI doesn't start / errors | PowerShell execution policy | Use `启动清理工具.bat` or add `-ExecutionPolicy Bypass` |
+| Some directories fail to delete | Files in use | Close the program holding them and retry; `[失败]` items in the log can be ignored |
+| Browser asks to re-login after clean | Login-state cache cleared | Expected behavior; just sign in again |
+| Garbled Chinese on old systems | Encoding issue | Run the batch under UTF-8 / system default encoding |
+
+## Safety & Disclaimer
+
+- This tool is released under the **GPL v3** open-source license; free to use, modify, and redistribute.
+- Cleanup operations **permanently delete** target files, usually unrecoverable—back up important data first.
+- Close all running programs before running for best results and to avoid file locks.
+- `legacy/Windows_Cleaner.bat.disabled` contains dangerous operations and is disabled—**do not run it on production or others' machines**.
+- Provided "as is"; the author is not responsible for any data loss or system issues.
+
+## License
+
+This project is published under the [GNU General Public License v3.0](LICENSE). You are free to use, modify, and distribute this software under the terms of that license.
+
+## Contributing
+
+Issues and Pull Requests are welcome. Please follow the repository's Git commit conventions and keep documentation in sync with code changes.
+
+---
+
+Version: v2.2.1 ｜ License: GPL v3 ｜ Supported OS: Windows XP / 7 / 8 / 10 / 11

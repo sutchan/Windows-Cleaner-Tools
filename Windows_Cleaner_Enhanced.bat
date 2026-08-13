@@ -1,5 +1,5 @@
 @ECHO OFF
-REM Windows Cleaner Tools v2.1.0 - Enhanced & Safer Version
+REM Windows Cleaner Tools v2.2.0 - Enhanced & Safer Version
 REM Author: Sut
 REM Windows Version: XP/7/8/10/11
 
@@ -14,7 +14,7 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-SET version=2.1.0
+SET version=2.2.0
 SET author=Sut
 SET title=Windows Cleaner Tools
 SET build=20260807
@@ -214,15 +214,9 @@ REM Section 5: Recycle Bin Cleanup
 REM ============================================================
 ECHO [5/6] Cleaning recycle bin...
 
-REM Clean recycle bin on all drives
-FOR %%i IN (C D E F G H I J K L) DO (
-    IF EXIST "%%i:\$Recycle.Bin" (
-        RD /S /Q "%%i:\$Recycle.Bin" >NUL 2>&1
-    )
-    IF EXIST "%%i:\RECYCLER" (
-        RD /S /Q "%%i:\RECYCLER" >NUL 2>&1
-    )
-)
+REM Clean recycle bin for CURRENT user only (safe, does not affect other accounts)
+REM Avoids using RD on $Recycle.Bin which would wipe ALL users' bins and bypass the shell.
+PowerShell -NoProfile -Command "try { Clear-RecycleBin -Force -ErrorAction SilentlyContinue } catch { }" >NUL 2>&1
 
 REM ============================================================
 REM Section 6: Recent Files and Thumbnails
@@ -250,9 +244,13 @@ REM ============================================================
 ECHO.
 ECHO [OPTIONAL] Cleaning third-party software caches...
 
-REM Thunder download cache
+REM Thunder download cache (narrowed to cache subdirs only, keeps settings/login state)
 IF EXIST "%APPDATA%\Thunder Network" (
-    RD /S /Q "%APPDATA%\Thunder Network" >NUL 2>&1
+    FOR /D %%d IN ("%APPDATA%\Thunder Network\*") DO (
+        IF EXIST "%%d\Cache" RD /S /Q "%%d\Cache" >NUL 2>&1
+        IF EXIST "%%d\GPUCache" RD /S /Q "%%d\GPUCache" >NUL 2>&1
+        IF EXIST "%%d\Logs" RD /S /Q "%%d\Logs" >NUL 2>&1
+    )
 )
 
 REM Thunder X cache
@@ -272,9 +270,14 @@ IF EXIST "%ProgramFiles(x86)%\SogouInput" (
     DEL /S /Q "%ProgramFiles(x86)%\SogouInput\*.dmp" >NUL 2>&1
 )
 
-REM QQ cache
+REM QQ cache (narrowed to cache subdirs only, keeps settings/login state)
 IF EXIST "%APPDATA%\Tencent" (
-    RD /S /Q "%APPDATA%\Tencent" >NUL 2>&1
+    FOR /D %%d IN ("%APPDATA%\Tencent\QQ*\*") DO (
+        IF EXIST "%%d\Cache" RD /S /Q "%%d\Cache" >NUL 2>&1
+        IF EXIST "%%d\GPUCache" RD /S /Q "%%d\GPUCache" >NUL 2>&1
+        IF EXIST "%%d\LogFile" RD /S /Q "%%d\LogFile" >NUL 2>&1
+    )
+    IF EXIST "%APPDATA%\Tencent\TXSSO\Log" RD /S /Q "%APPDATA%\Tencent\TXSSO\Log" >NUL 2>&1
 )
 
 REM ============================================================

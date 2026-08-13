@@ -5,6 +5,29 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/) (SemVer)。
 
+## [2.2.1] - 2026-08-13
+
+### 文档 (Docs)
+- 完善 `README.md` / `README_EN.md`：补充目录、FAQ、故障排查表、GUI 清理项
+  对照表（路径与风险），修正徽章版本号
+- 修正 `OPENSPEC.md` 第 7 节 License 表述与 GPL v3 一致（删除
+  "provided as-is for personal use" 矛盾说法），补充文件头版本号与相对链接
+- 统一各文档版本号至 v2.2.1
+
+## [2.2.0] - 2026-08-13
+
+### 修复 (Fixed)
+- 回收站清理改为 `Clear-RecycleBin`（仅当前用户），不再用 `RD` 删除 `$Recycle.Bin`
+  全盘目录，避免越权清空其他用户回收站
+- 第三方软件清理收窄为缓存/日志子目录（迅雷 `*\Cache|GPUCache|Logs`、QQ
+  `QQ*\*\Cache|GPUCache|LogFile` 等），保留软件设置与登录态，不再整目录删除
+
+### 改进 (Changed)
+- GUI 高级项标签澄清（Edge 所有 Profile 缓存、Firefox cache2），避免与标准项重复误导
+- 启动器 `启动清理工具.bat` 在隐藏方式启动失败时，回退到可见窗口重跑并 `pause`，
+  便于排查 .NET WinForms 缺失等问题
+- 遗留脚本 `legacy/Windows_Cleaner.bat` 改名为 `.bat.disabled`，防止误双击运行
+
 ## [2.1.0] - 2026-08-07
 
 ### 新增 (Added)
@@ -57,6 +80,8 @@
 
 ---
 
+[2.2.1]: #221-2026-08-13
+[2.2.0]: #220-2026-08-13
 [2.1.0]: #210-2026-08-07
 [2.0.0]: #200-2024-05-06
 [1.0.0]: #100-2022-06-20

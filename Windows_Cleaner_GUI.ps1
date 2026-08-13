@@ -1,5 +1,5 @@
 ﻿# Windows_Cleaner_GUI.ps1
-# 版本: 2.1.0
+# 版本: 2.2.0
 # 描述: Windows 清理工具图形界面 (PowerShell + WinForms, 零依赖)
 # 移植自 Windows_Cleaner_Enhanced.bat (v2.0.0) 与 legacy/Windows_Cleaner.bat (v1.0.0)
 #
@@ -69,17 +69,13 @@ function Clear-DirChildren {
     Write-Log "[完成] 已清理: $b"
 }
 
-function Clear-RecycleBinDrive {
-    param([string]$Drive)
-    $target = Join-Path $Drive '$Recycle.Bin'
-    if (-not (Test-Path $target)) {
-        Write-Log "[跳过] 回收站不存在: $target"
-        return
+function Clear-RecycleBinSafe {
+    try {
+        Clear-RecycleBin -Force -ErrorAction Stop
+        Write-Log "[完成] 回收站已清空 (当前用户)"
+    } catch {
+        Write-Log "[失败] 清空回收站: $_"
     }
-    Get-ChildItem $target -Force -ErrorAction SilentlyContinue | ForEach-Object {
-        Remove-SafePath $_.FullName
-    }
-    Write-Log "[完成] 回收站已处理: $Drive"
 }
 
 # ---------------------------------------------------------------------------
@@ -95,14 +91,14 @@ $STD_TASKS = @(
     @{Key='chrome_cache'; Name='Chrome 浏览器缓存';               Kind='glob'; Target='%LOCALAPPDATA%\Google\Chrome\User Data\Default\Cache';    Danger=$false},
     @{Key='firefox_cache'; Name='Firefox 缓存';                   Kind='glob'; Target='%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2'; Danger=$false},
     @{Key='firefox_cache2'; Name='Firefox 缓存 (cache)';           Kind='glob'; Target='%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache';  Danger=$false},
-    @{Key='recycle';    Name='回收站 (C:-L:)';                    Kind='recycle'; Target=$null;                                    Danger=$false}
+    @{Key='recycle';    Name='回收站 (仅当前用户)';                Kind='recycle'; Target=$null;                                    Danger=$false}
 )
 
 $ADV_TASKS = @(
     @{Key='adv_browser'; Name='[高级] 浏览器缓存/配置';           Kind='glob'; Target='%LOCALAPPDATA%\Microsoft\Windows\INetCache'; Danger=$true},
     @{Key='adv_fonts_cache'; Name='[高级] 字体缓存';              Kind='glob'; Target='%SystemRoot%\ServiceProfiles\LocalService\AppData\Local\FontCache'; Danger=$true},
-    @{Key='adv_software'; Name='[高级] 常用软件缓存 (Edge/Chrome/Teams)'; Kind='glob'; Target='%LOCALAPPDATA%\Microsoft\Edge\User Data\*\Cache'; Danger=$true},
-    @{Key='adv_software2'; Name='[高级] 常用软件缓存 (Firefox/Mozilla)';   Kind='glob'; Target='%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2'; Danger=$true}
+    @{Key='adv_software'; Name='[高级] Edge 所有配置文件缓存 (*\Cache)'; Kind='glob'; Target='%LOCALAPPDATA%\Microsoft\Edge\User Data\*\Cache'; Danger=$true},
+    @{Key='adv_software2'; Name='[高级] Firefox 缓存 (cache2)';   Kind='glob'; Target='%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2'; Danger=$true}
 )
 
 # ---------------------------------------------------------------------------
@@ -112,7 +108,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Windows 清理工具 v2.1.0 (GUI)'
+$form.Text = 'Windows 清理工具 v2.2.0 (GUI)'
 $form.Size = New-Object System.Drawing.Size(720, 700)
 $form.StartPosition = 'CenterScreen'
 $form.AutoScaleMode = [System.Windows.Forms.AutoScaleMode]::Dpi
@@ -298,12 +294,13 @@ $btnStart.Add_Click({
             }
             Write-Log "[完成] 已清理: $b"
         }
-        function Clear-RecycleBinDrive {
-            param([string]$Drive)
-            $target = Join-Path $Drive '$Recycle.Bin'
-            if (-not (Test-Path $target)) { Write-Log "[跳过] 回收站不存在: $target"; return }
-            Get-ChildItem $target -Force -ErrorAction SilentlyContinue | ForEach-Object { Remove-SafePath $_.FullName }
-            Write-Log "[完成] 回收站已处理: $Drive"
+        function Clear-RecycleBinSafe {
+            try {
+                Clear-RecycleBin -Force -ErrorAction Stop
+                Write-Log "[完成] 回收站已清空 (当前用户)"
+            } catch {
+                Write-Log "[失败] 清空回收站: $_"
+            }
         }
         Write-Log "开始清理, 共 $($Selected.Count) 项..."
         foreach ($t in $Selected) {
@@ -312,7 +309,7 @@ $btnStart.Add_Click({
             switch ($t.Kind) {
                 'glob'    { Clear-DirChildren $t.Target }
                 'path'    { Remove-SafePath $t.Target }
-                'recycle' { 'C','D','E','F','G','H','I','J','K','L' | ForEach-Object { Clear-RecycleBinDrive ($_ + ':') } }
+                'recycle' { Clear-RecycleBinSafe }
             }
         }
         Write-Log '全部任务结束。'
